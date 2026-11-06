@@ -1,4 +1,4 @@
-# Nkumba Digital VoiceBox
+#Digital VoiceBox
 
 The Digital VoiceBox is a desktop application for collecting student feedback and managing grievances. It is built with Java Swing and stores complaints and audit events in a local SQLite database.
 
