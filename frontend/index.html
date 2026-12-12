@@ -1,0 +1,183 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital VoiceBox</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-bg">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Nkumba University (Demo)</p>
+        <h1>Digital VoiceBox</h1>
+        <p class="subtitle">Anonymous feedback portal + admin dashboard (connected to FastAPI)</p>
+      </div>
+      <div class="api-status" id="apiStatus">
+        <span class="dot"></span>
+        <span id="apiStatusText">Checking API...</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <div class="card-header">
+          <h2>Student Feedback</h2>
+          <p>Submit feedback anonymously. A tracking code will be generated.</p>
+        </div>
+
+        <form id="complaintForm" class="form-grid">
+          <label>
+            School
+            <select id="schoolSelect" required></select>
+          </label>
+
+          <label>
+            Category
+            <select id="categorySelect" required>
+              <option value="Academic Query">Academic Query</option>
+              <option value="Lecture Hall Facilities">Lecture Hall Facilities</option>
+              <option value="Sanitation & Water">Sanitation &amp; Water</option>
+              <option value="Timetable Collision">Timetable Collision</option>
+              <option value="General Suggestion">General Suggestion</option>
+            </select>
+          </label>
+
+          <label class="full">
+            Feedback details
+            <textarea id="descriptionInput" rows="5" maxlength="4000" placeholder="Describe the issue or suggestion..." required></textarea>
+          </label>
+
+          <div class="actions full">
+            <button type="submit" class="btn primary" id="submitBtn">Submit Feedback</button>
+            <span id="submitStatus" class="status-text"></span>
+          </div>
+        </form>
+
+        <div id="submissionResult" class="result hidden"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header row">
+          <div>
+            <h2>Admin / Dean View</h2>
+            <p>Demo login and complaint management via API.</p>
+          </div>
+          <button id="refreshBtn" class="btn">Refresh</button>
+        </div>
+
+        <div class="admin-grid">
+          <div class="panel">
+            <h3>Demo Login</h3>
+            <div class="form-grid compact">
+              <label>
+                Role
+                <select id="roleSelect">
+                  <option value="super_admin">Super Admin (All Schools)</option>
+                  <option value="dean">Dean (Specific School)</option>
+                </select>
+              </label>
+              <label id="loginSchoolWrap">
+                School (for Dean)
+                <select id="loginSchoolSelect"></select>
+              </label>
+              <label class="full">
+                Password
+                <input id="passwordInput" type="password" placeholder="admin123 or dean123" />
+              </label>
+              <div class="actions full">
+                <button id="loginBtn" class="btn">Login</button>
+                <span id="loginStatus" class="status-text"></span>
+              </div>
+            </div>
+            <p class="muted small">Demo passwords (default): <code>admin123</code> (super admin), <code>dean123</code> (dean)</p>
+          </div>
+
+          <div class="panel">
+            <h3>Filters</h3>
+            <div class="form-grid compact">
+              <label>
+                School
+                <select id="filterSchoolSelect">
+                  <option value="">All Schools</option>
+                </select>
+              </label>
+              <label>
+                Status
+                <select id="filterStatusSelect">
+                  <option value="">All Statuses</option>
+                  <option value="PENDING">PENDING</option>
+                  <option value="UNDER_REVIEW">UNDER_REVIEW</option>
+                  <option value="RESOLVED">RESOLVED</option>
+                </select>
+              </label>
+            </div>
+            <p class="muted small" id="sessionInfo">Not logged in (you can still view data for demo).</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>School</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="complaintsTableBody">
+              <tr><td colspan="6" class="muted">No data loaded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header row">
+          <div>
+            <h2>Complaint Details</h2>
+            <p>Select "View" on a complaint to inspect full details.</p>
+          </div>
+        </div>
+        <div id="detailPanel" class="detail-panel muted">
+          No complaint selected.
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header row">
+          <div>
+            <h2>Audit Logs</h2>
+            <p>Recent backend audit events.</p>
+          </div>
+          <button id="refreshLogsBtn" class="btn">Refresh Logs</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Event</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr><td colspan="3" class="muted">No logs loaded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Standalone frontend (HTML/CSS/JS) + standalone FastAPI backend. Demo only.</p>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
